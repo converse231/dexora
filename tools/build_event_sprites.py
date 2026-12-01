@@ -124,7 +124,7 @@ HOLES = {
          ("haunting", "198"): [(525, 679)], ("haunting", "65"): [(719, 344)], ("halloween", "169"): [(451, 738)],
          # The Royal Tournament (2026-11-20): legs, hilts, a bow, Calyrex's halo. Eyes,
          # faces, Charizard's fangs and Absol's white fur stay.
-         ("knights", "5"): [(401, 209)], ("knights", "6"): [(420, 67), (529, 417), (881, 641)],
+         ("knights", "5"): [(401, 209)], ("knights", "6"): [(420, 67), (529, 417), (881, 641), (400, 321)],   # under its jaw: read as a fang, reported 2026-12-02
          ("knights", "9"): [(657, 881)], ("knights", "34"): [(689, 273), (738, 561), (241, 609)],
          ("knights", "53"): [(577, 513)], ("knights", "78"): [(757, 706)], ("knights", "122"): [(385, 177)],
          ("knights", "668"): [(363, 715)], ("knights", "679"): [(439, 738)],

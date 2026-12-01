@@ -388,6 +388,7 @@ export const EVENTS = [
     shelf: "knights",
     // Over the lists: the wandering knight, the herald and the dragon.
     drift: [823, 441, 6],
+    poster: "1240 / 827",
     daytime: true,
     checkin: { weekday: 5, items: { "knight-honey": 1 } },
     // Nov 29 - Dec 5 until 2026-12-01: it was not deployed in time, so it opens the day after.

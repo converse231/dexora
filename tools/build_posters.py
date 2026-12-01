@@ -18,7 +18,8 @@ WIDTH = 1240
 QUALITY = 82
 
 OUT.mkdir(parents=True, exist_ok=True)
-for src in sorted(SRC.glob("*.jpg")):
+# A .png too (2026-12-01: the Royal Tournament's sky came as one).
+for src in sorted([*SRC.glob("*.jpg"), *SRC.glob("*.png")]):
     im = Image.open(src).convert("RGB")
     im = im.resize((WIDTH, round(im.height * WIDTH / im.width)), Image.LANCZOS)
     dst = OUT / f"{src.stem}.webp"
