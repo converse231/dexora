@@ -332,7 +332,9 @@ anything done. The run prints each suite; the count is not typed anywhere.
   white, so a pocket between legs comes out cream and a white-only audit misses it
   (2026-11-19, reported). Find pockets on the ORIGINAL - enclosed pure white of four
   sprite pixels or more - and judge each by eye into `HOLES`. A shiny's shade the
-  species' sprite lacks takes its own hue's nearest shift (`recolour`).
+  species' sprite lacks takes its own hue's nearest shift (`recolour`). A species whose own
+  shiny barely moves keeps its costume (`OWN_SHIFT`: Calyrex's mantle went teal), and one
+  whose shiny sprite is another pose is paired by hand (`SHINY_PAIRS`: Pyroar's outline went white).
 - **The Starforged four are an invite's, never an event's** (`INVITE` in
   eventforms.js, 2026-11-05, asked for): Pikachu, Charizard, Mewtwo and Arceus,
   built as event looks (no count, no battle) but outside `EVENTS` - no days, no

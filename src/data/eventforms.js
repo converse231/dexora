@@ -373,6 +373,83 @@ export const EVENTS = [
       },
     },
   },
+  /* THE ROYAL TOURNAMENT (asked for 2026-11-04; built 2026-11-20 once its
+     drawings were in): the castle opens its gates and the realm turns up in
+     armour. Six lines dress and evolve in costume - the Chess Guard, the
+     Crown Regalia, the Castle Watch, the Dragon Knights, the Royal Court and
+     the King's Line - and thirteen one-of-a-kind catches fill the stands,
+     Black Knight Absol the rare one. Its hunt is High King Calyrex (Zacian
+     was drawn first and replaced, your call), in Monsoon Trail's woods. */
+  {
+    id: "knights",
+    name: "Royal Tournament",
+    title: "Royal Knight",
+    emblem: "👑",
+    shelf: "knights",
+    // Over the lists: the wandering knight, the herald and the dragon.
+    drift: [823, 441, 6],
+    daytime: true,
+    checkin: { weekday: 5, items: { "knight-honey": 1 } },
+    // Nov 29 - Dec 5 until 2026-12-01: it was not deployed in time, so it opens the day after.
+    start: "20261202",
+    end: "20261208",
+    lore: "Once a year the old castle raises its banners and every Pokémon of the realm comes to compete. Pawns march onto a giant chessboard, a sword waits in its stone for whoever can draw it, the gate itself stands guard, and the queen watches from her balcony with her champion at her side. Every costumed Pokémon grows up in its armour, so a little squire may yet ride a dragon. Win enough favour and the High King comes down to the woods of Monsoon Trail to see who is worthy.",
+    looks: [
+      // The Chess Guard: the pawn, the bishop and the king.
+      { id: 20040, of: 624, title: "Pawn Guard Pawniard", flavor: "The youngest pawn on the board. It marches one square at a time and dreams of reaching the far side, where pawns become something more." },
+      { id: 20041, of: 625, on: 624, title: "Bishop Guard Bisharp", flavor: "It only ever moves on the diagonal and is very strict about it. The pawns are a little afraid of it." },
+      { id: 20042, of: 983, on: 624, title: "King Guard Kingambit", flavor: "The king of the Chess Guard. It moves one square at a time too, but everyone else moves to protect it." },
+      // The Crown Regalia: the sword in the stone.
+      { id: 20043, of: 679, title: "Stone-Drawn Honedge", flavor: "It waited in its stone for a hundred years for someone worthy. Then it got bored and pulled itself out." },
+      { id: 20044, of: 680, on: 679, title: "Regalia Doublade", flavor: "Two ceremonial swords that hang crossed above the throne. They argue about which of them is the real one." },
+      { id: 20045, of: 681, on: 679, title: "Regalia Aegislash", flavor: "The crown's own sword and shield. Whoever it chooses is crowned; so far it has chosen nobody." },
+      // The Castle Watch: the walls and the gate.
+      { id: 20046, of: 304, title: "Watch Recruit Aron", flavor: "A brand-new recruit with a lantern almost as big as itself. It has eaten two of its helmets already." },
+      { id: 20047, of: 305, on: 304, title: "Wall Sentry Lairon", flavor: "It walks the castle walls all night with its lantern, headbutting anything that looks like a siege ladder." },
+      { id: 20048, of: 306, on: 304, title: "Gatekeeper Aggron", flavor: "It keeps every key to the castle on one great iron ring. Nobody gets in, and lately nobody gets out either." },
+      // The Dragon Knights: the squire who became the dragon's knight.
+      { id: 20049, of: 4, title: "Squire Charmander", flavor: "It polishes the knights' armour by the light of its own tail and practises sword strokes with a wooden stick." },
+      { id: 20050, of: 5, on: 4, title: "Knight Charmeleon", flavor: "Newly knighted and very proud of it. It challenges everyone to a duel, including the castle's walls." },
+      { id: 20051, of: 6, on: 4, title: "Dragon Knight Charizard", flavor: "The squire grew up and became the dragon. It wears its silver armour into battle and carries the realm's banner over the lists." },
+      // The Royal Court: the page, the dancer, the queen and her champion.
+      { id: 20052, of: 280, title: "Court Page Ralts", flavor: "It carries the queen's train and senses her moods before she does. It always knows when to fetch tea." },
+      { id: 20053, of: 281, on: 280, title: "Court Dancer Kirlia", flavor: "It dances at every royal ball, and the whole court dances with it whether it means to or not." },
+      { id: 20054, of: 282, on: 280, title: "Queen Gardevoir", flavor: "The queen of the realm, watching the tournament from her balcony. She already knows who will win, and she will not say." },
+      { id: 20055, of: 475, on: 280, title: "Sir Gallade", flavor: "The queen's champion. It has sworn to defend her honour, and has never once been asked to." },
+      // The King's Line: the prince who grew into the crown.
+      { id: 20056, of: 32, title: "Crown Prince Nidoran", flavor: "Heir to the throne, with a crown that keeps sliding off its horn. It is practising its royal wave." },
+      { id: 20057, of: 33, on: 32, title: "Crown Prince Nidorino", flavor: "Old enough to joust now, and it will tell you so. It charges at anything that does not bow." },
+      { id: 20058, of: 34, on: 32, title: "King Nidoking", flavor: "The prince grew into the crown - the King's Rock, worn proudly between its ears. It rules with one stomp." },
+      /* One of a kind: the tournament's knights, the court and the stands. A
+         full-grown one is met in its line's first stage's place too (`on`). */
+      { id: 20059, of: 589, on: 588, title: "Jousting Escavalier", flavor: "It rides into the lists lance-first and has never once been unhorsed. It has never once had a horse either." },
+      { id: 20060, of: 865, on: 83, title: "Tournament Sirfetch'd", flavor: "It brought its own leek lance and shield to the tournament and challenges every knight it meets. It wins more than you would think." },
+      { id: 20061, of: 78, on: 77, title: "Royal Steed Rapidash", flavor: "The king's own steed, its mane braided with ribbons. It carries its rider through the lists faster than the eye can follow." },
+      { id: 20062, of: 9, on: 7, title: "Siege Cannon Blastoise", flavor: "The castle's siege engine. It fires water at the attackers, and in summer at anyone who looks too hot." },
+      { id: 20063, of: 122, on: 439, title: "Court Jester Mr. Mime", flavor: "It mimes a wall, and the guards walk round it. It mimes a door, and the guards walk through it." },
+      { id: 20064, of: 39, on: 174, title: "Court Bard Jigglypuff", flavor: "It sings ballads of the tournament's heroes and carries a quill to draw on anyone who falls asleep during them." },
+      { id: 20065, of: 441, title: "Royal Herald Chatot", flavor: "It announces every knight who enters the lists, and remembers every name. It does the trumpet part itself." },
+      { id: 20066, of: 655, on: 653, title: "Court Sorceress Delphox", flavor: "The court's own sorceress. It reads the tournament's winner in the flame of its wand and keeps the answer to itself." },
+      { id: 20067, of: 53, on: 52, title: "Queen's Cat Persian", flavor: "The queen's favourite, sitting on a small pile of Pay Day coins it insists are its own. It is not wrong." },
+      { id: 20068, of: 823, on: 821, title: "Knight Errant Corviknight", flavor: "A wandering knight who flies from castle to castle, looking for a quest. It found this tournament by following the banners." },
+      { id: 20069, of: 724, on: 722, title: "Royal Archer Decidueye", flavor: "The captain of the castle's archers. It never misses, and it never says where it is shooting from." },
+      { id: 20070, of: 668, on: 667, title: "Heraldic Lion Pyroar", flavor: "The lion on the royal banner, come to life. It struts round the lists, and the banners turn to follow it." },
+      // The rare one.
+      { id: 20071, of: 359, rare: 0.25, title: "Black Knight Absol", flavor: "A knight in black armour who rides in unannounced and wins every joust. It only ever appears when something is about to go wrong." },
+    ],
+    /* THE SPECIAL ONE: Calyrex, the King of Bountiful Harvest, come to his own
+       tournament - one of every costume caught and the next meeting in
+       Monsoon Trail's woods is it. */
+    hunt: { id: 20072, of: 898,
+      title: "High King Calyrex", medal: "highking", name: "High King", again: 25, area: "woods",
+      flavor: "The High King of the realm, come down from the clouds to watch his tournament. He grants his favour to the worthy - and he has been watching you.",
+      words: {
+        token: "Royal Favour", tokens: "Royal Favours", due: "The High King waits in Monsoon Trail", rise: "THE KING APPROACHES",
+        falls: "Calyrex rides back into the clouds...", fade: "THE KING RIDES AWAY", back: "he will return to judge again",
+        run: "Calyrex rides away if you run",
+      },
+    },
+  },
 ];
 
 /* THE STARFORGED FOUR (asked for, 2026-11-05: "epic Pokemon rewards ... can only

@@ -464,6 +464,11 @@ export const FIELD = [
     id: "harvest-honey", art: "honey", fx: "harvest", family: "event", name: "Harvest Honey", price: 1200, level: 3,
     event: "harvest", steps: HONEY_STEPS, lure: 3, pull: 0.3, blurb: "Lures costumed Pokémon",
   },
+  {
+    // The Royal Tournament's (2026-11-20): the same jar in royal crimson and gold.
+    id: "knight-honey", art: "honey", fx: "knights", family: "event", name: "Royal Honey", price: 1200, level: 3,
+    event: "knights", steps: HONEY_STEPS, lure: 3, pull: 0.3, blurb: "Lures costumed Pokémon",
+  },
 ];
 
 /* WHICH BALL EACH NUMBER KEY THROWS, AND IT IS THE PLAYER'S TO ARRANGE.

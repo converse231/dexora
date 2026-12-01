@@ -1,6 +1,6 @@
 # The Ugly Sweater Gala: art prompts
 
-The week after the Royal Tournament (Dec 6 - 12): a black-tie winter gala where the dress code is the ugliest Christmas sweater you own. Wishing Star Jirachi is the hunt.
+The week after the Royal Tournament (Dec 9 - 15): a black-tie winter gala where the dress code is the ugliest Christmas sweater you own. Wishing Star Jirachi is the hunt.
 
 **The story (the poster's lore).** Every winter the old mansion on the hill holds the most elegant party of the year, and every winter the invitation says the same thing: black tie, and the worst sweater you can find. The tree is lit, the carols start, the dessert table is already being eaten, and someone in a glitched sweater keeps flickering. At midnight the star on top of the tree is said to wake up and grant one wish to the best dressed.
 

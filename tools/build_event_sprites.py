@@ -42,6 +42,17 @@ SEAL = 3
 # The share of a look that must still wear its species' colours for those to
 # be what its shiny moves (else the whole look turns by the species' hue).
 SHARED = 0.25
+# A species whose own shiny barely moves keeps its costume (2026-11-20: High King
+# Calyrex's shiny is a paler face, and the hue turn painted his crimson mantle and
+# gold crown teal): its own colours shift, nothing else.
+OWN_SHIFT = {898}
+# A species whose shiny sprite is another pose (Pyroar's, IoU 0.84 at best) cannot
+# be paired pixel by pixel - its outline paired with white. Its normal -> shiny
+# colours, read off the two sprites by eye.
+SHINY_PAIRS = {668: [((220, 58, 47), (204, 59, 76)), ((168, 43, 41), (153, 48, 61)), ((107, 26, 26), (106, 34, 43)),
+                     ((247, 205, 75), (244, 203, 99)), ((198, 157, 57), (209, 166, 65)), ((149, 115, 46), (160, 128, 48)),
+                     ((192, 148, 86), (253, 231, 158)), ((223, 193, 123), (255, 244, 190)),
+                     ((89, 72, 65), (179, 162, 110)), ((72, 48, 36), (121, 104, 62)), ((59, 39, 30), (121, 104, 62))]}
 # A shiny must look like one: under this share of its pixels visibly changed
 # (2026-10-26: grey gargoyles and black reaper robes came out 0-3% changed,
 # Sheet Ghost Hoothoot 0%) it is tinted toward the species' own shiny colour.
@@ -111,24 +122,33 @@ HOLES = {
          ("harvest", "750"): [(256, 427), (587, 598)], ("harvest", "832"): [(555, 192)],
          ("harvest", "840"): [(590, 416)], ("harvest", "841"): [(459, 491)], ("harvest", "929"): [(555, 598)],
          ("haunting", "198"): [(525, 679)], ("haunting", "65"): [(719, 344)], ("halloween", "169"): [(451, 738)],
-         ("ponchos", "19940"): [(702, 505), (372, 517), (721, 674)],
-         ("ponchos", "19942"): [(709, 635), (330, 639)],
-         ("ponchos", "19943"): [(348, 544), (641, 793), (515, 757)],
-         ("ponchos", "19944"): [(389, 527), (317, 623)],
-         ("ponchos", "19945"): [(346, 552)],
-         ("ponchos", "19946"): [(353, 558)],
-         ("ponchos", "19948"): [(397, 533)],
-         ("ponchos", "19949"): [(393, 537)],
-         ("ponchos", "19951"): [(420, 301), (370, 563)],
-         ("ponchos", "19953"): [(364, 564)],
-         ("ponchos", "19954"): [(364, 563)],
-         ("ponchos", "19955"): [(369, 552)],
-         ("ponchos", "19956"): [(401, 527)],
-         ("ponchos", "19965"): [(391, 528)],
-         ("ponchos", "19967"): [(348, 555)],
-         ("ponchos", "19968"): [(354, 560)],
-         ("ponchos", "19969"): [(370, 565)],
-         ("eponchos", "19986"): [(824, 686)],
+         # The Royal Tournament (2026-11-20): legs, hilts, a bow, Calyrex's halo. Eyes,
+         # faces, Charizard's fangs and Absol's white fur stay.
+         ("knights", "5"): [(401, 209)], ("knights", "6"): [(420, 67), (529, 417), (881, 641)],
+         ("knights", "9"): [(657, 881)], ("knights", "34"): [(689, 273), (738, 561), (241, 609)],
+         ("knights", "53"): [(577, 513)], ("knights", "78"): [(757, 706)], ("knights", "122"): [(385, 177)],
+         ("knights", "668"): [(363, 715)], ("knights", "679"): [(439, 738)],
+         ("knights", "680"): [(567, 492), (406, 513), (481, 588)], ("knights", "681"): [(374, 385), (587, 385)],
+         ("knights", "724"): [(726, 555)], ("knights", "865"): [(483, 918)], ("knights", "983"): [(310, 641)],
+         ("knights", "898"): [(529, 33), (702, 65), (286, 66), (644, 160), (224, 182), (355, 609), (615, 610), (491, 757)],
+         ("ponchos", "19940"): [(702, 505), (372, 517), (721, 674)],
+         ("ponchos", "19942"): [(709, 635), (330, 639)],
+         ("ponchos", "19943"): [(348, 544), (641, 793), (515, 757)],
+         ("ponchos", "19944"): [(389, 527), (317, 623)],
+         ("ponchos", "19945"): [(346, 552)],
+         ("ponchos", "19946"): [(353, 558)],
+         ("ponchos", "19948"): [(397, 533)],
+         ("ponchos", "19949"): [(393, 537)],
+         ("ponchos", "19951"): [(420, 301), (370, 563)],
+         ("ponchos", "19953"): [(364, 564)],
+         ("ponchos", "19954"): [(364, 563)],
+         ("ponchos", "19955"): [(369, 552)],
+         ("ponchos", "19956"): [(401, 527)],
+         ("ponchos", "19965"): [(391, 528)],
+         ("ponchos", "19967"): [(348, 555)],
+         ("ponchos", "19968"): [(354, 560)],
+         ("ponchos", "19969"): [(370, 565)],
+         ("eponchos", "19986"): [(824, 686)],
          ("eponchos", "19994"): [(817, 729)],
 }
 HOLE_WHITE = 244
@@ -763,7 +783,7 @@ def shiny(look, base_id, roam=False):
     week's grey shiny is never tinted: its silver face IS the change, and a tint
     toward a grey's hue is green."""
     out = recolour(look, base_id, roam)
-    if roam and greys(base_id):
+    if roam and greys(base_id) or base_id in OWN_SHIFT:
         return out
     a, b = np.asarray(look).astype(int), np.asarray(out).astype(int)
     on = a[..., 3] > 0
@@ -809,6 +829,8 @@ def recolour(look, base_id, roam=False):
         pairs.setdefault(tuple(c), []).append(tuple(d))
     src = np.array(list(pairs))
     dst = np.array([max(set(v), key=v.count) for v in pairs.values()])
+    if base_id in SHINY_PAIRS:
+        src, dst = (np.array(c) for c in zip(*SHINY_PAIRS[base_id]))
     a = np.asarray(look).copy()
     opaque = list(zip(*np.nonzero(a[..., 3])))
     # A roaming week's grey shiny looks for its fur loosely (`FUR`), but only among the
@@ -842,7 +864,7 @@ def recolour(look, base_id, roam=False):
     # face green (2026-10-30). Its own colours go silver; the poncho stays as
     # drawn. Only a roaming week's: Pumpkin Mimikyu's shipped shiny is the
     # whole costume gone grey, and this half-greyed it.
-    if sum(strict) >= SHARED * len(opaque) or grey:
+    if sum(strict) >= SHARED * len(opaque) or grey or base_id in OWN_SHIFT:
         for (y, x), k in zip(opaque, near):
             if k is not None:
                 a[y, x, :3] = np.clip(a[y, x, :3].astype(int) + dst[k] - src[k], 0, 255)

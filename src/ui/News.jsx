@@ -26,6 +26,17 @@ export const NEWS = [
     ],
   },
   {
+    id: "2026-11-20-knights",
+    icon: "👑",
+    date: "November 2026",
+    title: "Coming December 2: Royal Tournament",
+    items: [
+      ["32 knights and courtiers", "Six lines grow up in armour, from a pawn to the king of the chessboard."],
+      ["The court and the lists", "A jousting Escavalier, the queen's cat, a jester, a bard and a Black Knight Absol."],
+      ["High King Calyrex", "Catch every costume and he waits in Monsoon Trail's woods."],
+    ],
+  },
+  {
     id: "2026-11-19-harvest",
     icon: "🌾",
     date: "November 2026",
