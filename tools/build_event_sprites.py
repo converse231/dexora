@@ -92,7 +92,7 @@ HOLLOW = {("haunting", "487"): HOLE_MIN, ("haunting", "477"): HOLE_MIN, ("haunti
 # What counts as backdrop, for a drawing whose body is nearly as light as it: Starforged
 # Arceus is 231 silver with a pale edge on its head, and the usual fill took the head
 # and neck (2026-11-05). On a pure white backdrop (255) the fill can be asked for white.
-FLOOR = {("friends", "493"): 245, ("harvest", "4"): 245}   # Roast-Master Charmander's white toque (2026-11-19)
+FLOOR = {("friends", "493"): 245, ("harvest", "4"): 245, ("knights", "305"): 220}   # Roast-Master Charmander's white toque (2026-11-19)
 # BACKDROP THE OUTLINE SHUT IN (2026-11-05, reported: "be careful with those white bgs"):
 # a gap between an arm and a tail, or Charizard's open mouth, which the real sprite leaves
 # see-through too, stays white when the border's fill cannot reach it. Named by a cell of
@@ -266,6 +266,9 @@ GLOW = {("haunting", "487")}
 GLOW_LIGHT, GLOW_TINT = 150, 30
 # An island smaller than this share of the body is a speck of background.
 SPECK = 0.004
+# A drawing whose thin loose parts come apart into pieces under it (2026-12-02, reported:
+# Butterfree Poncho Eevee's curly antennae are islands of ~800 pixels, under 0.004 of the body).
+SPECK_AT = {("eponchos", "19993"): 0.0015}
 
 
 def grow(m, r):
@@ -320,7 +323,7 @@ def hollow(a, m, glow=False, least=HOLE_MIN, keep=()):
     return specks(m & ~pk & ~rim)
 
 
-def key(a, floor=168):
+def key(a, floor=168, speck=SPECK):
     """Opaque mask: everything the border flood over light greys cannot reach."""
     h, w, _ = a.shape
     mx, mn = a.max(axis=2).astype(int), a.min(axis=2).astype(int)
@@ -353,7 +356,7 @@ def key(a, floor=168):
                 seen[yy, xx] = True; q.append((yy, xx))
     seen |= grow(seen, seal) & bg
     holes(bg, seen, mn)
-    return specks(~seen)
+    return specks(~seen, speck)
 
 
 def grid(mn):
@@ -423,7 +426,7 @@ def holes(bg, seen, mn):
             seen[ys, xs] = True
 
 
-def specks(m):
+def specks(m, speck=SPECK):
     """The mask less every loose island far smaller than the body: the
     checker's corners ring darker under JPEG and survived the fill as grey
     crosses round Darkrai (2026-10-20). A part of the sprite that floats on
@@ -446,7 +449,7 @@ def specks(m):
                     q.append((yy, xx))
         sizes.append(size)
     sizes = np.array(sizes)
-    keep = sizes >= SPECK * sizes.max()
+    keep = sizes >= speck * sizes.max()
     keep[0] = False
     return keep[label]
 
@@ -898,7 +901,7 @@ def build(path, ids):
         sys.exit(f"{path}: no look of {stem} in event {event!r} (eventforms.js)")
     base_id = OF[lid]
     a = np.asarray(Image.open(path).convert("RGB"))
-    m = key(a, FLOOR.get((event, base_id), 168))
+    m = key(a, FLOOR.get((event, base_id), 168), SPECK_AT.get((event, stem), SPECK))
     if (event, base_id) in HOLLOW:
         m = hollow(a, m, (event, base_id) in GLOW, HOLLOW[(event, base_id)], KEEP.get((event, base_id), ()))
     if (event, stem) in HOLES:

@@ -335,6 +335,8 @@ anything done. The run prints each suite; the count is not typed anywhere.
   species' sprite lacks takes its own hue's nearest shift (`recolour`). A species whose own
   shiny barely moves keeps its costume (`OWN_SHIFT`: Calyrex's mantle went teal), and one
   whose shiny sprite is another pose is paired by hand (`SHINY_PAIRS`: Pyroar's outline went white).
+  Thin loose parts that break into islands under `SPECK` keep a smaller one (`SPECK_AT`:
+  Butterfree Poncho Eevee's antennae, 2026-12-02); a pale body read as backdrop takes a `FLOOR` (Lairon's plate).
 - **The Starforged four are an invite's, never an event's** (`INVITE` in
   eventforms.js, 2026-11-05, asked for): Pikachu, Charizard, Mewtwo and Arceus,
   built as event looks (no count, no battle) but outside `EVENTS` - no days, no
